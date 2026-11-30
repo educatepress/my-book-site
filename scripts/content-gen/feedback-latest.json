@@ -1,23 +1,18 @@
 {
-  "week": "2026-11-23",
+  "week": "2026-11-30",
   "categoryPV": {
-    "⑧サプリ・生活改善": 1,
-    "①流産の恐怖・不安": 1,
-    "⑤保険・費用・アクセス": 1
+    "分類外": 1,
+    "③身体のサイン解読": 1
   },
   "top10": [
     {
-      "path": "/blog/coq10-egg-quality-evidence",
+      "path": "/blog/decoding-sperm-morphology-teratozoospermia",
       "pv": 1
     },
     {
-      "path": "/blog/missed-miscarriage-second-opinion-guide",
-      "pv": 1
-    },
-    {
-      "path": "/en/blog/tokyo-fertility-subsidy-2026-updates",
+      "path": "/en/blog/amh-egg-freezing-reality",
       "pv": 1
     }
   ],
-  "summary": "【週次パフォーマンスサマリー】\nカテゴリ別PV:\n⑧サプリ・生活改善: 1 PV (1記事, 平均1 PV/記事)\n①流産の恐怖・不安: 1 PV (1記事, 平均1 PV/記事)\n⑤保険・費用・アクセス: 1 PV (1記事, 平均1 PV/記事)\n\nTOP5記事:\n  1 PV — CoQ10と卵子の質：エビデンスで分かっていること・いないこと | Blog\n  1 PV — 稽留流産の診断を受けた方へ：セカンドオピニオンの必要性と判断基準 | Blog\n  1 PV — 2026 Tokyo Fertility Subsidy Updates: A Path Towar\n\n示唆: PVが多いカテゴリのテーマを優先的に生成すべき。PVゼロのカテゴリは需要がない可能性あり。"
+  "summary": "【週次パフォーマンスサマリー】\nカテゴリ別PV:\n分類外: 1 PV (1記事, 平均1 PV/記事)\n③身体のサイン解読: 1 PV (1記事, 平均1 PV/記事)\n\nTOP5記事:\n  1 PV — 精子奇形症の理解：受精と体外受精における精子形態の影響 | Blog\n  1 PV — AMH and the Egg Freezing Reality: Why It's Not an \n\n示唆: PVが多いカテゴリのテーマを優先的に生成すべき。PVゼロのカテゴリは需要がない可能性あり。"
 }
