@@ -1,18 +1,13 @@
 {
-  "week": "2026-11-30",
+  "week": "2026-12-07",
   "categoryPV": {
-    "分類外": 1,
-    "③身体のサイン解読": 1
+    "分類外": 1
   },
   "top10": [
     {
-      "path": "/blog/decoding-sperm-morphology-teratozoospermia",
-      "pv": 1
-    },
-    {
-      "path": "/en/blog/amh-egg-freezing-reality",
+      "path": "/en/blog/preconception-checkup-guide",
       "pv": 1
     }
   ],
-  "summary": "【週次パフォーマンスサマリー】\nカテゴリ別PV:\n分類外: 1 PV (1記事, 平均1 PV/記事)\n③身体のサイン解読: 1 PV (1記事, 平均1 PV/記事)\n\nTOP5記事:\n  1 PV — 精子奇形症の理解：受精と体外受精における精子形態の影響 | Blog\n  1 PV — AMH and the Egg Freezing Reality: Why It's Not an \n\n示唆: PVが多いカテゴリのテーマを優先的に生成すべき。PVゼロのカテゴリは需要がない可能性あり。"
+  "summary": "【週次パフォーマンスサマリー】\nカテゴリ別PV:\n分類外: 1 PV (1記事, 平均1 PV/記事)\n\nTOP5記事:\n  1 PV — What to Check Before Pregnancy: Immunity, Chronic \n\n示唆: PVが多いカテゴリのテーマを優先的に生成すべき。PVゼロのカテゴリは需要がない可能性あり。"
 }
