@@ -1,13 +1,55 @@
 {
-  "week": "2026-12-07",
+  "week": "2026-12-15",
   "categoryPV": {
-    "分類外": 1
+    "分類外": 16,
+    "②治療プロトコルの混乱": 5,
+    "③身体のサイン解読": 3,
+    "①流産の恐怖・不安": 2,
+    "④精神的負担・人間関係": 1,
+    "⑨特定診断のピア体験": 1,
+    "⑧サプリ・生活改善": 1
   },
   "top10": [
     {
-      "path": "/en/blog/preconception-checkup-guide",
+      "path": "/blog/caffeine-fertility-safe-amount",
+      "pv": 2
+    },
+    {
+      "path": "/blog/celiac-disease-infertility-link",
+      "pv": 2
+    },
+    {
+      "path": "/blog/advanced-maternal-age-uterine-receptivity",
+      "pv": 1
+    },
+    {
+      "path": "/blog/air-pollution-fertility-impact",
+      "pv": 1
+    },
+    {
+      "path": "/blog/environmental-hormones-fertility-threat",
+      "pv": 1
+    },
+    {
+      "path": "/blog/era-implantation-window-evidence",
+      "pv": 1
+    },
+    {
+      "path": "/blog/fertility-app-ovulation-prediction-accuracy",
+      "pv": 1
+    },
+    {
+      "path": "/blog/fertility-clinic-switch-signs",
+      "pv": 1
+    },
+    {
+      "path": "/blog/fertility-sex-position-myth-science",
+      "pv": 1
+    },
+    {
+      "path": "/blog/natural-vs-programmed-fet-outcomes",
       "pv": 1
     }
   ],
-  "summary": "【週次パフォーマンスサマリー】\nカテゴリ別PV:\n分類外: 1 PV (1記事, 平均1 PV/記事)\n\nTOP5記事:\n  1 PV — What to Check Before Pregnancy: Immunity, Chronic \n\n示唆: PVが多いカテゴリのテーマを優先的に生成すべき。PVゼロのカテゴリは需要がない可能性あり。"
+  "summary": "【週次パフォーマンスサマリー】\nカテゴリ別PV:\n分類外: 16 PV (14記事, 平均1 PV/記事)\n②治療プロトコルの混乱: 5 PV (5記事, 平均1 PV/記事)\n③身体のサイン解読: 3 PV (3記事, 平均1 PV/記事)\n①流産の恐怖・不安: 2 PV (2記事, 平均1 PV/記事)\n④精神的負担・人間関係: 1 PV (1記事, 平均1 PV/記事)\n⑨特定診断のピア体験: 1 PV (1記事, 平均1 PV/記事)\n⑧サプリ・生活改善: 1 PV (1記事, 平均1 PV/記事)\n\nTOP5記事:\n  2 PV — 妊活中のカフェイン、本当に減らすべき？1日何mgまでなら安全か | Blog\n  2 PV — セリアック病と不妊：有病率と診断の実際 | Blog\n  1 PV — 卵子の質だけではない？高年妊娠が子宮の受容性に与える影響 | Blog\n  1 PV — 大気汚染と妊活：精液所見との関連で分かっていること | Blog\n  1 PV — 環境ホルモン・マイクロプラスチックと妊活：分かっていること | Blog\n\n示唆: PVが多いカテゴリのテーマを優先的に生成すべき。PVゼロのカテゴリは需要がない可能性あり。"
 }
