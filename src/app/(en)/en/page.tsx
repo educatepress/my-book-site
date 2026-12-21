@@ -64,7 +64,7 @@ const bookJsonLdEn = {
         },
         {
             "@type": "Offer",
-            "price": "14.99",
+            "price": "19.99",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
             "url": "https://amzn.to/4tRV6qk",
@@ -106,7 +106,7 @@ const faqJsonLdEn = {
 
 export default function HomeEn() {
     return (
-        <main>
+        <main className="-mb-16 lp-ig">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(bookJsonLdEn) }}

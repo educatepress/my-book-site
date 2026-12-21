@@ -256,3 +256,34 @@ p, li {
 .font-en p, .font-en li, .font-en span, .font-en div {
   text-wrap: pretty;
 }
+/* ── 英語版トップ：インスタのポスターと同じ見た目にそろえる（2026-12） ──
+   濃紺の見出し（DM Serif Display）・テラコッタの購入ボタン・金色の細線 */
+.lp-ig h1,
+.lp-ig h2 {
+  font-family: var(--font-dm-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.lp-ig section h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: var(--color-gold);
+  margin: 12px auto 0;
+}
+.lp-ig .btn-amazon {
+  background: var(--color-blush);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(217, 136, 113, 0.32);
+}
+.lp-ig .btn-amazon:hover {
+  background: #CF7A62;
+}
+/* 最後の案内はテラコッタの背景なので、ボタンは白地にする */
+.lp-ig .final-cta-ig .btn-amazon {
+  background: #fff;
+  color: var(--color-text-dark);
+  box-shadow: 0 8px 22px rgba(44, 62, 80, 0.18);
+}

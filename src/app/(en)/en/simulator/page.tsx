@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "IVF Success Rate Simulator | Dr. Takuma Sato",
-    description: "Enter your age and AMH to run a Monte Carlo simulation with a 3,000-patient virtual cohort. Estimate cumulative pregnancy probability and treatment timelines for IVF.",
+    description: "Enter your age and AMH to run a Monte Carlo simulation with a 3,000-patient virtual cohort. Estimate your cumulative chance of a live birth and treatment timeline for IVF, checked against published data.",
     alternates: {
         canonical: "/en/simulator",
         languages: {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     },
     openGraph: {
         title: "IVF Success Rate Simulator",
-        description: "Estimate cumulative pregnancy probability with a 3,000-patient Monte Carlo simulation.",
+        description: "Estimate your cumulative chance of a live birth with IVF, by age and AMH.",
         url: '/en/simulator',
         type: 'website',
         images: [{ url: '/mock-en.png', width: 800, height: 1100 }],

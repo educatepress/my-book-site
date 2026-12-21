@@ -1,6 +1,7 @@
 "use client";
 // @ts-nocheck
 import { useState, useCallback, useMemo, useEffect } from "react";
+import { trackCtaClick } from "@/lib/track-cta";
 import {
   XAxis, YAxis, CartesianGrid, Tooltip as ReTooltip,
   ResponsiveContainer, Area, BarChart, Bar, ComposedChart, ReferenceLine
@@ -35,28 +36,28 @@ const t = {
     amhHint: (a, m) => `${a}歳の平均: ${m.toFixed(1)} ng/mL`,
     pgtTitle: "PGT-A（着床前検査）", pgtDesc: "正常胚のみを移植する前提で計算",
     btnCalc: "計算しています...", btnRun: "結果を見る",
-    stat50: "半数が妊娠", stat80: "8割が妊娠", statRet: "採卵回数", statTra: "移植回数",
+    stat50: "半数が出産に至る", stat80: "8割が出産に至る", statRet: "採卵回数", statTra: "移植回数",
     months: "ヶ月", times: "回",
     median: v => `中央値 ${v}回`,
     note3y: "※3年以内の実施回数",
     rate12: "12ヶ月", rate24: "24ヶ月",
     advBtn: "詳細設定",
-    advMii: "成熟卵（平均）", advPb: "胚盤胞到達率", advPf: "受精率", advPe: "Euploid率",
-    advMpr: "採卵間隔", advMpt: "移植間隔", advCancel: "キャンセル率", advIter: "患者数",
-    freshTx: "新鮮胚移植を行う",
-    stratL: "移植戦略", stratSeq: "保険診療", stratBat: "複数採卵で確保",
-    batchL: "確保数",
+    advMpr: "採卵の間隔", advMpt: "移植の間隔", advIter: "仮想の患者数",
     disc: null,
-    discJsx: <>※ 統計モデルによる推定であり、個別の医学的助言ではありません。<a href="https://docs.google.com/document/d/155aJ6seHdNveVleyPGuUdJCyqEtlOTvx/edit?usp=sharing&ouid=105207338738607983256&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" style={{color:'var(--t)',textDecoration:'underline'}}>モデル仕様書はこちら</a></>,
-    ch1T: "治療期間と妊娠の可能性", ch1S: "治療を続けた場合の累積妊娠確率",
-    xaxis: "治療期間（ヶ月）", yaxis: "妊娠確率（%）",
-    ttProb: "妊娠確率", ttLo: "下限", ttHi: "上限", ttMo: "ヶ月目",
-    ch2T: "妊娠までの期間分布", ch2S: "何ヶ月目に妊娠する方が多いか",
-    ttPreg: "妊娠数",
-    miPrefix: "人の仮想患者コホートを生成し、モンテカルロ法で推定。\n",
-    miTags: <><em>負の二項分布</em>・<em>Frailtyモデル</em>・<em>イベント駆動型ドロップアウト</em>を実装。</>,
-    miPgt: " PGT-A正常胚のLBRは年齢非依存の55%固定。",
-    miSuffix: "OHSS予防のため成熟卵数は15個を上限としています。"
+    discJsx: <>※ 公表データに合わせた統計モデルによる平均的な推定です。個別の医学的助言ではありません。ご自身の見通しは主治医にご相談ください。</>,
+    ch1T: "治療期間と出産の可能性", ch1S: "治療を続けた場合に、出産に至る累積の確率",
+    xaxis: "治療期間（ヶ月）", yaxis: "出産の確率（%）",
+    ttProb: "出産の確率", ttLo: "下限", ttHi: "上限", ttMo: "ヶ月目",
+    ch2T: "出産につながった移植の時期", ch2S: "治療開始から何ヶ月目が多いか",
+    ttPreg: "人数",
+    miPrefix: "人の仮想患者で計算しています。",
+    miTags: <>胚を<em>1個ずつ染色体が正常かどうか</em>で扱い、<em>人による差</em>も入れたうえで、公表データ（Devesa 2018 ほか）と照合して調整しています。</>,
+    miPgt: " PGT-Aは移植する胚の順番を変えるもので、胚の数や質は変えません。無作為化試験では、最終的な出産率は上がりませんでした（Yan 2021）。",
+    bookT: "数字の読み方は、本で詳しく",
+    bookS: "年齢と卵子・胚の関係や、体外受精でできること・できないことを、生殖医療専門医が順を追って解説しています。",
+    bookBtn: "Amazonで本を見る →",
+    bookUrl: "https://www.amazon.co.jp/dp/B0DV8Z3XZR?tag=ttcguide-lp-22",
+    miSuffix: " 出典：Romanski 2022、Demko 2016、Franasiak 2014、Pirtea 2021、Zheng 2017、Aslan 2025、Yan 2021、Devesa 2018。"
   },
   en: {
     title: "ART Success Simulator",
@@ -69,28 +70,28 @@ const t = {
     amhHint: (a, m) => `Average at age ${a}: ${m.toFixed(1)} ng/mL`,
     pgtTitle: "PGT-A (Preimplantation Testing)", pgtDesc: "Assumes transfer of euploid embryos only",
     btnCalc: "Calculating...", btnRun: "View Results",
-    stat50: "50% Pregnancy", stat80: "80% Pregnancy", statRet: "Retrievals", statTra: "Transfers",
+    stat50: "50% Live Birth", stat80: "80% Live Birth", statRet: "Retrievals", statTra: "Transfers",
     months: "mo", times: "x",
     median: v => `Median: ${v}x`,
     note3y: "*Number of cycles within 3 years",
     rate12: "12 Months", rate24: "24 Months",
     advBtn: "Advanced Settings",
-    advMii: "MII Oocytes", advPb: "Blastocyst Rate", advPf: "Fertilization", advPe: "Euploid Rate",
-    advMpr: "Retrieval Intvl", advMpt: "Transfer Intvl", advCancel: "Cancel Rate", advIter: "Patients",
-    freshTx: "Include Fresh Transfer",
-    stratL: "Strategy", stratSeq: "Sequential", stratBat: "Batching (Banking)",
-    batchL: "Target Embryos",
+    advMpr: "Retrieval interval", advMpt: "Transfer interval", advIter: "Virtual patients",
     disc: null,
-    discJsx: <>* Estimated via statistical model. Not individualized medical advice. <a href="https://docs.google.com/document/d/11HO3WyanF6R8LgTKP7Pl-ZvEQt-HKufL/edit?usp=sharing&ouid=105207338738607983256&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" style={{color:'var(--t)',textDecoration:'underline'}}>View model specification</a></>,
+    discJsx: <>* An average estimate from a statistical model matched to published data. Not individual medical advice — ask your doctor about your own outlook.</>,
     ch1T: "Treatment Duration & Probability", ch1S: "Cumulative live birth probability over time",
     xaxis: "Treatment Duration (Months)", yaxis: "Probability (%)",
     ttProb: "Probability", ttLo: "Lower", ttHi: "Upper", ttMo: "mo",
-    ch2T: "Distribution of Conceptions", ch2S: "When do most pregnancies occur?",
-    ttPreg: "Pregnancies",
-    miPrefix: "virtual patient cohort generated. Estimated via Monte Carlo simulation.\n",
-    miTags: <>Implemented <em>Negative Binomial</em>, <em>Frailty Model</em>, and <em>Event-driven dropout</em>.</>,
-    miPgt: " PGT-A euploid LBR is fixed at 55% (age-independent).",
-    miSuffix: " MII cap at 15 to account for OHSS prevention."
+    ch2T: "When the Successful Transfer Happened", ch2S: "Months from the start of treatment",
+    ttPreg: "Patients",
+    miPrefix: "virtual patients simulated. ",
+    miTags: <>Each embryo is modelled as <em>chromosomally normal or not</em>, with <em>differences between people</em>, and the model is checked against published data (Devesa 2018 and others).</>,
+    miPgt: " PGT-A changes which embryo is transferred first, not how many healthy embryos there are. In a randomized trial it did not raise the overall live birth rate (Yan 2021).",
+    bookT: "The numbers are only part of the story",
+    bookS: "How age affects eggs and embryos, and what IVF can and can't do, explained step by step by a reproductive medicine specialist.",
+    bookBtn: "See the book on Amazon →",
+    bookUrl: "https://amzn.to/4tRV6qk",
+    miSuffix: " Sources: Romanski 2022, Demko 2016, Franasiak 2014, Pirtea 2021, Zheng 2017, Aslan 2025, Yan 2021, Devesa 2018."
   }
 };
 
@@ -124,60 +125,60 @@ function smoothCurve(data, windowSize = 5) {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   §1  CLINICAL PARAMETERS
+   §1  CLINICAL PARAMETERS (v5 — recalibrated 2026-12-21)
+   Taken from: Romanski 2022 (maturation, fertilization, blastocyst rate by age),
+   Demko 2016 / Franasiak 2014 (euploidy by age), Pirtea 2021 (euploid transfer),
+   Zheng 2017 (AMH predicts oocyte number; age adds little), Aslan 2025 (AMH by age),
+   Yan 2021 (PGT-A did not raise cumulative live birth).
+   Calibrated so that one retrieval matches Devesa 2018 (age ≥38) and national data.
    ═══════════════════════════════════════════════════════════════ */
-const ageP={
-  pMII:a=>clamp(.78-Math.max(0,a-38)*.012,.55,.88),
-  pFert:a=>clamp(.72-Math.max(0,a-40)*.015,.50,.86),
-  pBlast:a=>clamp(piecewiseLinear(a,[[30,.46],[35,.43],[38,.38],[41,.32],[43,.26],[45,.20]]),.15,.60),
-  pUsable:a=>clamp(piecewiseLinear(a,[[30,.76],[35,.72],[38,.66],[41,.60],[43,.52],[45,.44]]),.35,.85),
-  pLBR:(a,k)=>{const v=clamp(piecewiseLinear(a,[[30,.43],[35,.40],[38,.34],[41,.26],[43,.16],[45,.08]]),.03,.60);return k==='fresh'?v*.95:v},
-};
-const PGT_LBR=0.55;
-const pEuploid=a=>clamp(piecewiseLinear(a,[[30,.60],[35,.50],[38,.35],[40,.25],[42,.15],[44,.07],[45,.04]]),.02,.75);
-const expOocytes=(a,amh)=>clamp(amh*8-Math.max(0,a-35)*.75,1,40);
-const amhMedian=a=>clamp(piecewiseLinear(a,[[28,5],[30,4.2],[32,3.5],[34,3],[36,2.4],[38,1.8],[40,1.3],[42,.8],[44,.4],[46,.2]]),.1,8);
+const P_MII=.82,P_FERT=.82;                 // Romanski 2022: median 81.8% / 81.8%
+const P_USABLE=.5;                          // calibrated: blastocysts good enough to freeze or transfer
+const EU_SCALE=1.15;                        // calibrated: usable blastocysts are more often euploid than all blastocysts
+const P_IMPAIRED=.15,IMPAIRED_K=.2;         // calibrated: patients with low implantation (uterine or other factors)
+const REC_A=3.34,REC_B=1.80;                // Pirtea 2021: euploid transfer 64.8% → 54.4%, 3-transfer cumulative 92.6%
+const EU_FRAIL=1.2;                         // calibrated: patient-to-patient differences in embryo quality
+const P_ANEU=.01;                           // aneuploid or mosaic embryo leading to a birth (rare)
+const SEL=.8;                               // morphology grading picks euploid embryos more often than chance
+const PGT_LOSS=.07;                         // embryos lost to biopsy or unclear results (Yan 2021)
+const THAW=.97;
+const pBlast=a=>clamp(piecewiseLinear(a,[[30,.667],[40,.667],[41,.615],[42,.571],[43,.59],[44,.457]]),.3,.8);
+const pEuploid=a=>clamp(piecewiseLinear(a,[[23,.58],[27,.62],[30,.62],[35,.55],[37,.50],[40,.35],[42,.22],[44,.10]]),.05,.7);
+const amhMedian=a=>clamp(piecewiseLinear(a,[[25,3.3],[30,2.5],[35,1.4],[38,.7],[40,.5],[42,.3],[45,.15]]),.05,8);
+const expOocytes=amh=>clamp(7.5*Math.pow(Math.max(amh,.05),.6),1,30);
+function rbeta(a,b,r){const x=rgamma(a,1,r),y=rgamma(b,1,r);return x/(x+y)}
+function pickEu(eu,an){if(!eu)return 0;if(!an)return 1;const f=eu/(eu+an);return Math.min(1,f+SEL*(1-f)*f*2)}
 
 /* ═══════════════════════════════════════════════════════════════
-   §2  SIMULATION ENGINE (v2 — 4 corrections)
+   §2  SIMULATION ENGINE (v5 — each embryo is euploid or not)
    ═══════════════════════════════════════════════════════════════ */
-const NB_SZ=4,FR_D=.88,FR_F=.35,DO_Z=.12,DO_F=.08,DO_R=.15;
-
 function simOne(o){
-  const{startAge,amh,mpr=1.5,mpt=1,maxAge=45,cancelRate=.1,thaw=.97,fresh=false,strat='sequential',batch=0,miiOv=null,pfOv=null,pbOv=null,peOv=null,cap15=true,pgt=false,seed=1}=o;
-  const rng=mulberry32(seed);let m=0,am=startAge*12,bank=0,fc=0,ret=0,tra=0,sm=null,stop=null;
-  const rL=[],tL=[];let cf=0,fm=1;
-  while(am<maxAge*12){
-    ret++;m+=mpr;am+=mpr;rL.push(Math.round(m));
-    if(am>=maxAge*12){stop='age';break}
-    const age=am/12;
-    let mii=0;
-    if(miiOv!=null&&isFinite(miiOv))mii=rnegbin(Math.max(.1,miiOv),NB_SZ,rng);
-    else{mii=rbinom(rnegbin(expOocytes(age,amh),NB_SZ,rng),ageP.pMII(age),rng)}
-    if(cap15)mii=Math.min(mii,15);
-    const pF=pfOv!=null?clamp(pfOv,0,1):ageP.pFert(age);
-    const pB=pbOv!=null?clamp(pbOv,0,1):ageP.pBlast(age);
-    const bl=rbinom(rbinom(mii,pF,rng),pB,rng);
-    let us=0;
-    if(pgt){const pe=peOv!=null?clamp(peOv,0,1):pEuploid(age);us=rbinom(bl,pe,rng)}
-    else us=rbinom(bl,ageP.pUsable(age),rng);
-    if(!us){if(rng()<DO_Z){stop='do_z';break}continue}
-    fc=0;let tf=us;if(fresh&&us>0){fc=1;tf=us-1}bank+=tf;
-    while(am<maxAge*12){
-      if(strat==='batch'&&(bank+fc)<batch)break;
-      m+=mpt;am+=mpt;if(am>=maxAge*12){stop='age';break}
-      if(cancelRate>0&&rng()<cancelRate)continue;
-      let k='FET';if(fc>0){k='fresh';fc=0}else if(bank>0){bank--;if(!(rng()<thaw))continue}else break;
+  const{startAge,amh,mpr=2,mpt=1,maxAge=45,maxRet=8,pgt=false,horizon=36,seed=1}=o;
+  const r=mulberry32(seed);
+  let rec=rbeta(REC_A,REC_B,r);if(r()<P_IMPAIRED)rec*=IMPAIRED_K;
+  const pb0=pBlast(startAge),pbI=rbeta(6*pb0,6*(1-pb0),r)/pb0;
+  const euI=rgamma(EU_FRAIL,1/EU_FRAIL,r);
+  const amhRatio=amh/amhMedian(startAge);
+  let m=0,ret=0,tra=0,sm=null;const rL=[],tL=[];
+  while(ret<maxRet&&m<horizon){
+    const age=startAge+m/12;if(age>=maxAge)break;
+    ret++;m+=mpr;rL.push(Math.round(m));
+    const eggs=rnegbin(expOocytes(amhMedian(age)*amhRatio),4,r);
+    const bl=rbinom(rbinom(rbinom(eggs,P_MII,r),P_FERT,r),clamp(pBlast(age)*pbI,0,.95),r);
+    const us=rbinom(bl,P_USABLE,r);
+    let eu=rbinom(us,clamp(pEuploid(age)*euI*EU_SCALE,0,.95),r),an=us-eu;
+    if(pgt){eu=rbinom(eu,1-PGT_LOSS,r);an=0;if(us>0)m+=1}
+    while(eu+an>0&&m<horizon+12){
+      m+=mpt;
+      const isEu=pgt?true:r()<pickEu(eu,an);
+      if(isEu)eu--;else an--;
+      if(r()>=THAW)continue;
       tra++;tL.push(Math.round(m));
-      const bp=pgt?PGT_LBR:ageP.pLBR(age,k);
-      if(rng()<bp*fm){sm=Math.round(m);stop='ok';break}
-      cf++;fm=Math.max(FR_F,Math.pow(FR_D,cf));
-      if(rng()<(cf>=3?DO_R:DO_F)){stop='do_f';break}
-      if(bank+fc<=0)break;
+      if(r()<(isEu?rec:P_ANEU)){sm=Math.round(m);break}
     }
-    if(stop)break;
+    if(sm!=null)break;
   }
-  return{sm,ret,tra,stop,rL,tL};
+  return{sm,ret,tra,rL,tL};
 }
 
 function runSim(o){
@@ -231,48 +232,26 @@ function Stat({icon,label,value,unit,sub,accent}){
 
 export default function ART({ lang = "ja" }){
   const[age,setAge]=useState(36);
-  const[amh,setAmh]=useState(2.4);
+  const[amh,setAmh]=useState(1.2);
   const[pgt,setPgt]=useState(false);
   const[adv,setAdv]=useState(false);
-  const[mii,setMii]=useState(8);
-  const[cap15]=useState(true);
-  const[pf,setPf]=useState(72);
-  const[pb,setPb]=useState(40);
-  const[pe,setPe]=useState(35);
-  const[fresh,setFresh]=useState(false);
-  const[strat,setStrat]=useState('sequential');
-  const[batch,setBatch]=useState(2);
-  const[mpr,setMpr]=useState(1.5);
+  const[mpr,setMpr]=useState(2);
   const[mpt,setMpt]=useState(1.0);
-  const[cancel,setCancel]=useState(10);
   const[iter,setIter]=useState(3000);
   const[ci,setCi]=useState(true);
   const[res,setRes]=useState(null);
   const[busy,setBusy]=useState(false);
 
-  const derive=useCallback((a,am)=>{
-    const lam=expOocytes(a,am);
-    const mm=ageP.pMII(a)*lam;
-    setMii(+Math.min(15,mm).toFixed(1));
-    setPf(Math.round(ageP.pFert(a)*100));
-    setPb(Math.round(ageP.pBlast(a)*100));
-    setPe(Math.round(pEuploid(a)*100));
-  },[]);
-
-  const onAge=useCallback(a=>{setAge(a);const am=+amhMedian(a).toFixed(1);setAmh(am);derive(a,am)},[derive]);
-  const onAmh=useCallback(a=>{setAmh(a);derive(age,a)},[age,derive]);
-
-  useEffect(()=>{derive(age,amh)},[]);
-
-  const empr=pgt?Math.max(mpr,2.5):mpr, empt=pgt?mpt+1:mpt;
+  const onAge=useCallback(a=>{setAge(a);setAmh(+amhMedian(a).toFixed(1))},[]);
+  const onAmh=useCallback(a=>{setAmh(a)},[]);
 
   const run=useCallback(()=>{
     setBusy(true);
     setTimeout(()=>{
-      const r=runSim({startAge:age,amh,iterations:iter,mpr:empr,mpt:empt,maxAge:45,cancelRate:cancel/100,thaw:.97,fresh,strat,batch,miiOv:mii,pfOv:pf/100,pbOv:pb/100,peOv:pgt?pe/100:null,cap15:true,pgt,seed:Date.now()});
+      const r=runSim({startAge:age,amh,iterations:iter,mpr,mpt,maxAge:45,horizon:36,pgt,seed:Date.now()});
       setRes(r);setBusy(false);
     },30);
-  },[age,amh,iter,empr,empt,cancel,fresh,strat,batch,mii,pf,pb,pe,pgt]);
+  },[age,amh,iter,mpr,mpt,pgt]);
 
   useEffect(()=>{run()},[]);
 
@@ -284,6 +263,7 @@ export default function ART({ lang = "ja" }){
     const fm=t=>{for(const p of tl)if(p.y>=t)return p.x;return NaN};
     const ra=m=>{for(const p of tl)if(p.x>=m)return p.y;return tl[tl.length-1]?.y??NaN};
     const t50=fm(50),t80=fm(80),r12=ra(12),r24=ra(24);
+    const sep=lang==='en'?'–':'〜';
     let nR='—',nT='—',mR='',mT='',note='';
     const m75=fm(75),ok75=isFinite(m75)&&tl.length&&tl[tl.length-1].y>=75;
     if(ok75&&res.sM?.length&&res.rS&&res.tS){
@@ -291,20 +271,20 @@ export default function ART({ lang = "ja" }){
       if(idx.length){
         const r=idx.map(i=>res.rS[i]).sort((a,b)=>a-b);
         const t=idx.map(i=>res.tS[i]).sort((a,b)=>a-b);
-        nR=`${Math.round(percentile(r,50))}〜${Math.round(percentile(r,97.5))}`;
-        nT=`${Math.round(percentile(t,50))}〜${Math.round(percentile(t,97.5))}`;
+        nR=`${Math.round(percentile(r,50))}${sep}${Math.round(percentile(r,97.5))}`;
+        nT=`${Math.round(percentile(t,50))}${sep}${Math.round(percentile(t,97.5))}`;
         mR=tObj.median(Math.round(percentile(r,50)));mT=tObj.median(Math.round(percentile(t,50)));
       }
     }else if(res.r3&&res.t3){
       const r=[...res.r3].sort((a,b)=>a-b),t=[...res.t3].sort((a,b)=>a-b);
-      if(r.length){nR=`${Math.round(percentile(r,50))}〜${Math.round(percentile(r,97.5))}`;mR=tObj.median(Math.round(percentile(r,50)))}
-      if(t.length){nT=`${Math.round(percentile(t,50))}〜${Math.round(percentile(t,97.5))}`;mT=tObj.median(Math.round(percentile(t,50)))}
+      if(r.length){nR=`${Math.round(percentile(r,50))}${sep}${Math.round(percentile(r,97.5))}`;mR=tObj.median(Math.round(percentile(r,50)))}
+      if(t.length){nT=`${Math.round(percentile(t,50))}${sep}${Math.round(percentile(t,97.5))}`;mT=tObj.median(Math.round(percentile(t,50)))}
       note=tObj.note3y;
     }
     return{t50,t80,r12,r24,nR,nT,mR,mT,note};
   },[res, lang, tObj]);
 
-  const fm=v=>isFinite(v)?`${Math.round(v)}`:(lang==='ja'?'24ヶ月超':'24+ mo');
+  const fm=v=>isFinite(v)&&v<=36?`${Math.round(v)}`:'>36';
 
   // Apply smoothing to chart data (especially helps PGT-A curves)
   const chartData=useMemo(()=>{
@@ -403,20 +383,8 @@ export default function ART({ lang = "ja" }){
           </button>
           {adv&&(
             <div className="ap">
-              <div className="ag"><Range label={tObj.advMii} value={mii} onChange={setMii} min={0} max={20} step={.1} fmt={v=>`${v.toFixed(1)}`}/><Range label={tObj.advPb} value={pb} onChange={setPb} min={10} max={80} fmt={v=>`${v}%`}/></div>
-              <div className="ag"><Range label={tObj.advPf} value={pf} onChange={setPf} min={30} max={100} fmt={v=>`${v}%`}/><Range label={tObj.advPe} value={pe} onChange={setPe} min={5} max={80} fmt={v=>`${v}%`}/></div>
-              <div className="ag"><Range label={tObj.advMpr} value={mpr} onChange={setMpr} min={pgt?2.5:1} max={3} step={.25} fmt={v=>`${v.toFixed(1)}${tObj.months}`}/><Range label={tObj.advMpt} value={mpt} onChange={setMpt} min={.5} max={3} step={.25} fmt={v=>`${v.toFixed(1)}${tObj.months}`}/></div>
-              <div className="ag"><Range label={tObj.advCancel} value={cancel} onChange={setCancel} min={0} max={40} step={.5} fmt={v=>`${v.toFixed(0)}%`}/><Range label={tObj.advIter} value={iter} onChange={setIter} min={500} max={8000} step={100} fmt={v=>`${v}`}/></div>
-              <div className="ag">
-                <label className="ck"><input type="checkbox" checked={fresh} onChange={e=>setFresh(e.target.checked)}/><span>{tObj.freshTx}</span></label>
-                <div>
-                  <label className="al">{tObj.stratL}</label>
-                  <select value={strat} onChange={e=>setStrat(e.target.value)} className="as">
-                    <option value="sequential">{tObj.stratSeq}</option><option value="batch">{tObj.stratBat}</option>
-                  </select>
-                </div>
-              </div>
-              {strat==='batch'&&<Range label={tObj.batchL} value={batch} onChange={setBatch} min={1} max={6} fmt={v=>`${v}`}/>}
+              <div className="ag"><Range label={tObj.advMpr} value={mpr} onChange={setMpr} min={1.5} max={4} step={.25} fmt={v=>`${v.toFixed(1)}${tObj.months}`}/><Range label={tObj.advMpt} value={mpt} onChange={setMpt} min={1} max={3} step={.25} fmt={v=>`${v.toFixed(1)}${tObj.months}`}/></div>
+              <Range label={tObj.advIter} value={iter} onChange={setIter} min={1000} max={8000} step={500} fmt={v=>`${v}`}/>
             </div>
           )}
 
@@ -459,10 +427,21 @@ export default function ART({ lang = "ja" }){
           </div>
 
           <div className="mi">
-            <p>{lang!=='en'&&iter.toLocaleString()}{tObj.miPrefix}{lang==='en'&&iter.toLocaleString()}{lang==='en'&&' '}
+            <p>{iter.toLocaleString()}{lang==='en'?' ':''}{tObj.miPrefix}
             {tObj.miTags}
             {pgt&&tObj.miPgt}
             {tObj.miSuffix}</p>
+          </div>
+
+          <div className="bk">
+            <div className="bk-tx">
+              <p className="bk-t">{tObj.bookT}</p>
+              <p className="bk-s">{tObj.bookS}</p>
+            </div>
+            <a className="bk-b" href={tObj.bookUrl} target="_blank" rel="noopener noreferrer"
+              onClick={()=>trackCtaClick(lang==='en'?'simulator-en':'simulator-ja','result-cta','below-results')}>
+              {tObj.bookBtn}
+            </a>
           </div>
         </div>
       </main>
@@ -475,15 +454,16 @@ export default function ART({ lang = "ja" }){
    ═══════════════════════════════════════════════════════════════ */
 const CSS=`
 @import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap');
-:root{
+.root{
   --n:#1a2744;--nl:#2a3f66;--t:#0d9488;--tl:#5eead4;--tb:#f0fdfa;
   --bg:#f8f7f4;--card:#fff;--bdr:#e8e5e0;--bdrl:#f0ede8;
   --tx:#1a2744;--m:#7c8599;
   --jp:'Zen Maru Gothic',sans-serif;--en:'DM Sans',sans-serif;
   --r:12px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-.root{font-family:var(--jp);background:var(--bg);color:var(--tx);min-height:100vh;-webkit-font-smoothing:antialiased}
+.root *{box-sizing:border-box;margin:0;padding:0}
+.root{font-family:var(--jp);background:var(--bg);color:var(--tx);min-height:100vh;-webkit-font-smoothing:antialiased;width:100%;max-width:100%;overflow-x:hidden}
+.lp,.rp{min-width:0}
 
 /* HEADER */
 .hd{background:var(--n);color:#fff;padding:10px 20px}
@@ -597,13 +577,21 @@ const CSS=`
 .mi{padding:10px 12px;background:var(--card);border-radius:var(--r);border:1px solid var(--bdrl);font-size:10px;line-height:1.6;color:var(--m);flex-shrink:0}
 .mi em{font-style:normal;color:var(--t);font-weight:600}
 
+/* BOOK CTA */
+.bk{display:flex;align-items:center;gap:14px;padding:14px 16px;background:linear-gradient(135deg,var(--tb),#fff);border:1px solid #99f6e4;border-radius:var(--r);flex-shrink:0}
+.bk-tx{flex:1;min-width:0}
+.bk-t{font-size:13px;font-weight:700;margin-bottom:2px}
+.bk-s{font-size:11px;color:var(--m);line-height:1.6}
+.bk-b{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:999px;background:var(--n);color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .12s}
+.bk-b:hover{transform:translateY(-1px)}
+
 /* Recharts */
 .recharts-cartesian-axis-tick-value{font-family:var(--en)!important}
 
 /* ═══ MOBILE ═══ */
 @media(max-width:900px){
   .mn{
-    grid-template-columns:1fr;
+    grid-template-columns:minmax(0,1fr);
     height:auto;
     padding:10px 12px;
     gap:12px;
@@ -615,7 +603,11 @@ const CSS=`
   .sg{grid-template-columns:1fr 1fr}
   .hd{padding:10px 14px}
   .hd-t{font-size:15px}
-  .hd-sub{margin-left:34px}
+  .hd-left{flex-direction:column;align-items:flex-start}
+  .hd-t{white-space:nowrap}
+  .hd-sub{margin-left:34px;margin-top:2px;white-space:normal}
+  .bk{flex-direction:column;align-items:stretch;text-align:left}
+  .bk-b{width:100%;white-space:normal;text-align:center}
 }
 @media(max-width:420px){
   .sg{grid-template-columns:1fr 1fr}

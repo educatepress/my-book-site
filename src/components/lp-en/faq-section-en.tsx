@@ -81,7 +81,7 @@ export default function FaqSectionEn() {
     ];
 
     return (
-        <section className="bg-[var(--color-white)] py-[6rem] px-6 font-en">
+        <section className="bg-[var(--color-white)] py-14 md:py-[6rem] px-5 md:px-6 font-en">
             <div className="max-w-[800px] mx-auto">
                 <FadeIn className="text-center mb-[var(--spacing-xl)]">
                     <h3 className="font-['Zen_Kaku_Gothic_New'] text-[1.5rem] font-bold text-[var(--color-text-dark)] mb-2 tracking-tight">Frequently Asked Questions</h3>

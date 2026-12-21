@@ -35,7 +35,7 @@ export default function FinalCtaEn() {
     };
 
     return (
-        <section ref={ctaRef} className="relative overflow-hidden pt-[8rem] pb-[10rem] px-6 font-en">
+        <section ref={ctaRef} className="final-cta-ig relative overflow-hidden pt-16 pb-24 md:pt-[8rem] md:pb-[10rem] px-6 font-en">
             {/* Background Gradient & Pattern */}
             <div
                 className="absolute inset-0 z-0"
@@ -90,7 +90,7 @@ export default function FinalCtaEn() {
                         className="cta-button btn-amazon inline-flex items-center justify-center rounded-full px-10 py-5 w-full sm:w-auto mb-6"
                     >
                         <span className="text-[16px] tracking-wide">
-                            📖 Buy on Amazon <span className="arrow ml-1">→</span>
+                            Buy on Amazon <span className="arrow ml-1">→</span>
                         </span>
                     </a>
 
@@ -110,7 +110,7 @@ export default function FinalCtaEn() {
                                 href={currentUrl ? `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}` : '#'}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="bg-[#1877F2] hover:bg-[#166fe5] text-white text-[0.8rem] font-bold px-4 py-2 rounded-full transition-colors flex items-center gap-1 shadow-sm"
+                                className="bg-[var(--color-text-dark)] hover:bg-[#22313f] text-white text-[0.8rem] font-bold px-4 py-2 rounded-full transition-colors flex items-center gap-1 shadow-sm"
                             >
                                 Share on Facebook
                             </a>
@@ -118,23 +118,18 @@ export default function FinalCtaEn() {
                                 onClick={handleCopy}
                                 className={`border border-white/50 bg-white/10 hover:bg-white/20 text-white text-[0.8rem] px-4 py-2 rounded-full transition-colors flex items-center gap-1 ${copied ? 'text-[var(--color-sage-light)] border-[var(--color-sage-light)]' : ''}`}
                             >
-                                {copied ? "✓ Copied!" : "Copy URL 📋"}
+                                {copied ? "Copied!" : "Copy URL"}
                             </button>
                         </div>
                     </div>
 
                     <Link href="/en/blog" className="text-white hover:underline mb-10 text-[0.95rem] font-bold font-en">
-                        📝 Dr. Sato's Blog & News →
+                        Dr. Sato&apos;s Blog &amp; News →
                     </Link>
 
                     <div className="text-[0.7rem] text-white/40 space-y-1">
                         <p>This page is supervised by Reproductive Medicine Specialist Takuma Sato, MD.</p>
                         <p>This page contains Amazon affiliate links (advertising).</p>
-                        <div className="flex gap-3 justify-center mt-2">
-                            <Link href="/privacy" className="underline hover:text-white/60">Privacy Policy</Link>
-                            <Link href="/about" className="underline hover:text-white/60">About Us</Link>
-                        </div>
-                        <p className="mt-1">© Educate Press</p>
                     </div>
 
                 </FadeIn>

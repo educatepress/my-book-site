@@ -4,6 +4,11 @@ import FadeIn from "@/components/common/fade-in";
 import Accordion from "@/components/common/accordion";
 import { motion } from "framer-motion";
 import { trackCtaClick } from "@/lib/track-cta";
+import { Egg, HeartPulse, CalendarHeart, Microscope, ClipboardList, BookOpen } from "lucide-react";
+import IconBox from "@/components/common/icon-box";
+
+const CHAPTER_ICONS = [Egg, HeartPulse, CalendarHeart, Microscope, ClipboardList];
+const CHAPTER_TONES = ["var(--color-sage)", "var(--color-gold)", "var(--color-blush)"];
 
 export default function BookDetailEn() {
     const chapters = [
@@ -62,7 +67,7 @@ export default function BookDetailEn() {
     ];
 
     return (
-        <section className="bg-[var(--color-surface)] py-[6rem] md:py-[8rem] px-6 font-en">
+        <section className="bg-[var(--color-surface)] py-14 md:py-[8rem] px-5 md:px-6 font-en">
             <div className="max-w-[1120px] mx-auto">
                 <FadeIn className="text-center mb-[var(--spacing-xl)]">
                     <h2 className="text-[clamp(1.5rem,3.5vw,2rem)] font-bold text-[var(--color-text-dark)] leading-snug">
@@ -76,7 +81,18 @@ export default function BookDetailEn() {
                     <div className="w-full flex flex-col gap-1 shrink-0">
                         {chapters.map((chapter, idx) => (
                             <FadeIn key={idx} delay={idx * 0.1}>
-                                <Accordion title={chapter.title} isOpenDefault={idx === 0}>
+                                <Accordion
+                                    isOpenDefault={idx === 0}
+                                    icon={(() => { const Icon = CHAPTER_ICONS[idx] ?? BookOpen; return (
+                                        <IconBox icon={Icon} size={36} />
+                                    ); })()}
+                                    title={(() => { const [head, rest] = chapter.title.split(" ▸ "); return (
+                                        <span className="block">
+                                            <span className="block text-[0.66rem] font-bold tracking-widest uppercase" style={{ color: CHAPTER_TONES[idx % 3] }}>{head}</span>
+                                            <span className="block">{rest ?? head}</span>
+                                        </span>
+                                    ); })()}
+                                >
                                     {chapter.content}
                                 </Accordion>
                             </FadeIn>
@@ -100,7 +116,7 @@ export default function BookDetailEn() {
 
                                 {/* LP内スワイプ完結の立ち読みエリア（英語版） */}
                                 <div className="w-full bg-[var(--color-surface)] rounded-[16px] p-4 mb-5 border border-black/5 relative flex flex-col items-center">
-                                    <h4 className="text-[0.8rem] font-bold text-[var(--color-text-mid)] mb-3 flex items-center gap-1.5"><span className="text-[1rem]">📖</span> Take a Sneak Peek Inside</h4>
+                                    <h4 className="text-[0.8rem] font-bold text-[var(--color-text-mid)] mb-3 flex items-center gap-1.5">Take a Sneak Peek Inside</h4>
                                     <div className="relative w-full max-w-[380px] md:max-w-[720px]">
                                         <div className="flex w-full overflow-x-auto snap-x snap-mandatory gap-3 pb-4 px-1 items-center" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
                                             <style jsx>{`div::-webkit-scrollbar { display: none; }`}</style>
@@ -140,14 +156,14 @@ export default function BookDetailEn() {
                                 </a>
 
                                 <p className="text-[0.8rem] text-[var(--color-text-muted)] mt-2">
-                                    Kindle $9.99 | Paperback $14.99
+                                    Kindle $9.99 | Paperback $19.99
                                 </p>
                             </div>
 
                             {/* 🚨 書誌情報は目立たなくする */}
                             <div className="text-[0.7rem] text-[var(--color-text-muted)] bg-transparent border border-black/5 rounded-[16px] p-5 opacity-60 hover:opacity-100 transition-opacity w-full">
                                 <dl className="grid grid-cols-[90px_1fr] gap-y-1">
-                                    <dt className="font-bold">Title</dt><dd>Thinking in your 20s: Choices for a Future Pregnancy...</dd>
+                                    <dt className="font-bold">Title</dt><dd>A Doctor&apos;s Guide to Women&apos;s Health &amp; Preconception</dd>
                                     <dt className="font-bold">Author</dt><dd>Takuma Sato, MD, PhD</dd>
                                     <dt className="font-bold">Format</dt><dd>Paperback & Kindle Edition</dd>
                                 </dl>

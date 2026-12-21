@@ -2,7 +2,7 @@ import SimulatorClient from "@/components/common/simulator-client";
 
 export const metadata = {
     title: "ART妊活シミュレーター | 佐藤琢磨 生殖医療専門医",
-    description: "年齢とAMHを入力するだけで、モンテカルロ法による3,000人の仮想コホートシミュレーションを実行。体外受精の累積妊娠確率と治療期間を推定します。",
+    description: "年齢とAMHを入力するだけで、モンテカルロ法による3,000人の仮想コホートシミュレーションを実行。体外受精で出産に至る累積の確率と治療期間を、公表データと照合したモデルで推定します。",
 };
 
 export default function SimulatorPageJp() {

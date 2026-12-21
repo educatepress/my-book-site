@@ -71,14 +71,14 @@ export default function HeroEn() {
                 >
                     <FadeIn delay={0.2} className="flex flex-col items-center md:items-start gap-3 mb-[var(--spacing-md)] mx-auto md:mx-0">
                         {/* プレヘッドライン */}
-                        <div className="inline-block bg-[var(--color-surface)] border border-[var(--color-sage-light)] rounded-2xl md:rounded-full px-4 py-2 md:py-1.5 shadow-sm text-center mt-2 max-w-[95%]">
-                            <span className="inline-block text-[0.75rem] font-bold tracking-wider text-[var(--color-sage)] uppercase leading-tight" style={{ textWrap: 'balance' as any }}>
-                                Knowledge today expands your choices tomorrow.
+                        <div className="inline-block bg-white/70 border-[1.5px] border-[var(--color-blush)] rounded-2xl md:rounded-full px-4 py-2 md:py-1.5 text-center mt-2 max-w-[95%]">
+                            <span className="inline-block text-[0.75rem] font-bold tracking-wider text-[var(--color-blush)] uppercase leading-tight" style={{ textWrap: 'balance' as any }}>
+                                For women and couples trying to conceive
                             </span>
                         </div>
                         {/* 🚨 追加：権威性と評価のバッジ */}
                         <div className="flex flex-wrap justify-center md:justify-start gap-2">
-                            <span className="bg-[var(--color-sage)] text-white text-[0.7rem] font-bold px-3 py-1.5 rounded-sm tracking-wider shadow-sm uppercase">
+                            <span className="bg-[var(--color-text-dark)] text-white text-[0.7rem] font-bold px-3 py-1.5 rounded-sm tracking-wider shadow-sm uppercase">
                                 By a Fertility Specialist
                             </span>
                             <div className="inline-flex items-center gap-1 bg-gradient-to-r from-[var(--color-gold-pale)] to-white border border-[#C9922E40] rounded-sm px-3 py-1.5 shadow-sm">
@@ -90,17 +90,17 @@ export default function HeroEn() {
 
                     <FadeIn delay={0.4}>
                         <h1 className="font-['Zen_Kaku_Gothic_New'] text-[clamp(2rem,5vw,3.5rem)] font-black text-[var(--color-text-dark)] leading-[1.2] mb-6 tracking-tight">
-                            Taking Care of Yourself Today <br className="hidden md:block" />
-                            <span className="text-[var(--color-sage)]">Multiplies Your Choices for Tomorrow</span>
+                            Trying to Conceive? <br className="hidden md:block" />
+                            <span className="text-[var(--color-blush)]">Start With the Facts That Change Your Decisions</span>
                         </h1>
                     </FadeIn>
 
                     <FadeIn delay={0.6}>
                         <p className="text-[0.95rem] md:text-[1.1rem] text-[var(--color-text-mid)] leading-relaxed mb-8 max-w-[500px]">
-                            What you need to know in your 20s and 30s<br className="hidden md:block" />
-                            so you don't struggle with pregnancy later.<br />
-                            24 medical facts every woman and partner should know,<br className="hidden md:block" />
-                            compiled into one accessible book.
+                            What age, AMH and your test results really mean,{" "}<br className="hidden md:block" />
+                            in plain language from a reproductive medicine specialist.<br />
+                            24 essential facts, each one short enough{" "}<br className="hidden md:block" />
+                            to read in a few minutes on your phone.
                         </p>
                     </FadeIn>
 

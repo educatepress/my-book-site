@@ -2,41 +2,42 @@
 
 import FadeIn from "@/components/common/fade-in";
 import { trackCtaClick } from "@/lib/track-cta";
+import { ChartLine } from "lucide-react";
+import IconBox from "@/components/common/icon-box";
 
 export default function SimulatorCtaEn() {
     return (
-        <section className="py-20 px-6 bg-gradient-to-b from-white to-[var(--color-gold-pale)]">
+        <section className="py-14 md:py-20 px-5 md:px-6 bg-gradient-to-b from-white to-[var(--color-gold-pale)]">
             <div className="max-w-[800px] mx-auto text-center">
                 <FadeIn>
-                    <div className="bg-white rounded-2xl p-8 md:p-12 shadow-lg border border-slate-100 relative overflow-hidden">
-                        {/* Decorative gradient circle */}
-                        <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-gradient-to-br from-blue-100 to-blue-50 opacity-50" />
-
+                    <div className="bg-white rounded-2xl p-7 md:p-12 shadow-lg border border-black/5 relative overflow-hidden">
+                        {/* Decorative circle */}
+                        
                         <div className="relative z-10">
-                            <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 text-xs font-bold px-4 py-1.5 rounded-full mb-6 tracking-wider uppercase">
-                                🔬 Interactive Tool
+                            <IconBox icon={ChartLine} size={56} accent className="mx-auto mb-4" />
+                            <div className="text-[0.7rem] font-bold tracking-widest uppercase text-[var(--color-sage)] mb-2">
+                                Free interactive tool
                             </div>
 
-                            <h3 className="font-['Zen_Kaku_Gothic_New'] text-[1.6rem] md:text-[2rem] font-bold text-[var(--color-text-dark)] mb-4 tracking-tight leading-tight">
-                                ART Success Simulator
+                            <h3 className="font-['Zen_Kaku_Gothic_New'] text-[1.5rem] md:text-[2rem] font-bold text-[var(--color-text-dark)] mb-3 tracking-tight leading-tight">
+                                IVF Success Simulator
                             </h3>
 
-                            <p className="text-[0.95rem] text-[var(--color-text-muted)] leading-relaxed mb-8 max-w-[560px] mx-auto font-en">
-                                Estimate your cumulative live birth rate based on age, AMH, and clinical parameters.
-                                Built on peer-reviewed evidence, this Monte Carlo simulation helps you visualize
-                                treatment timelines and make informed decisions.
+                            <p className="text-[0.95rem] text-[var(--color-text-muted)] leading-relaxed mb-7 max-w-[560px] mx-auto font-en">
+                                See your estimated chance of a live birth over time, based on your age and AMH.
+                                The model is checked against published IVF data.
                             </p>
 
                             <a
                                 href="/en/simulator"
                                 onClick={() => trackCtaClick("lp-en", "cta", "simulator")}
-                                className="inline-flex items-center justify-center bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold text-base rounded-full px-10 py-4 shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
+                                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-[var(--color-text-dark)] text-white font-bold text-base rounded-full px-10 py-4 shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
                             >
                                 Try the Simulator →
                             </a>
 
                             <p className="text-[0.7rem] text-[var(--color-text-muted)] mt-4 font-en">
-                                Free · No registration required · Results are for educational purposes only
+                                Free · No sign-up · For education, not medical advice
                             </p>
                         </div>
                     </div>
