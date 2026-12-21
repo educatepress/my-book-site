@@ -19,7 +19,13 @@ export const metadata: Metadata = {
         description: "Estimate your cumulative chance of a live birth with IVF, by age and AMH.",
         url: '/en/simulator',
         type: 'website',
-        images: [{ url: '/mock-en.png', width: 800, height: 1100 }],
+        images: [{ url: '/og-simulator-en.png', width: 1200, height: 630, alt: 'IVF Success Rate Simulator — live birth chance by age and AMH' }],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: "IVF Success Rate Simulator",
+        description: "Estimate your cumulative chance of a live birth with IVF, by age and AMH.",
+        images: ['/og-simulator-en.png'],
     },
 };
 
