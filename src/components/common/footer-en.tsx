@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { Instagram } from "lucide-react";
 
 export default function FooterEn() {
     return (
         <footer className="bg-[var(--color-text-dark)] text-white/80 py-12 px-6 font-en mt-16">
             <div className="max-w-[1100px] mx-auto">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-10">
                     <div>
                         <h4 className="text-white text-[0.85rem] font-bold mb-3 tracking-wider uppercase">About</h4>
                         <ul className="space-y-2 text-[0.85rem]">
@@ -29,6 +30,16 @@ export default function FooterEn() {
                         <h4 className="text-white text-[0.85rem] font-bold mb-3 tracking-wider uppercase">Language</h4>
                         <ul className="space-y-2 text-[0.85rem]">
                             <li><Link href="/" hrefLang="ja" className="hover:text-white">日本語</Link></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 className="text-white text-[0.85rem] font-bold mb-3 tracking-wider uppercase">Follow</h4>
+                        <ul className="space-y-2 text-[0.85rem]">
+                            <li>
+                                <a href="https://www.instagram.com/dr.sato.fertility.specialist/" target="_blank" rel="noopener noreferrer" className="hover:text-white inline-flex items-center gap-2">
+                                    <Instagram size={16} strokeWidth={1.75} aria-hidden="true" />Instagram
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </div>

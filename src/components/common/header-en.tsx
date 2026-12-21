@@ -1,6 +1,9 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
+import { Instagram } from "lucide-react";
+
+const IG_URL = "https://www.instagram.com/dr.sato.fertility.specialist/";
 import { useState } from "react";
 
 export default function HeaderEn() {
@@ -22,6 +25,9 @@ export default function HeaderEn() {
                     <Link href="/en/blog" className="hover:text-[var(--color-sage)]">Blog</Link>
                     <Link href="/en/simulator" className="hover:text-[var(--color-sage)]">IVF Simulator</Link>
                     <Link href="/" className="text-[var(--color-text-muted)] hover:text-[var(--color-sage)]" hrefLang="ja">日本語</Link>
+                    <a href={IG_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram @dr.sato.fertility.specialist" className="text-[var(--color-text-mid)] hover:text-[var(--color-blush)]">
+                        <Instagram size={20} strokeWidth={1.75} aria-hidden="true" />
+                    </a>
                     <a
                         href="https://amzn.to/4tRV6qk"
                         target="_blank"
@@ -50,6 +56,7 @@ export default function HeaderEn() {
                         <Link href="/en/blog" className="py-3 border-b border-black/5 text-[var(--color-text-mid)]" onClick={() => setOpen(false)}>Blog</Link>
                         <Link href="/en/simulator" className="py-3 border-b border-black/5 text-[var(--color-text-mid)]" onClick={() => setOpen(false)}>IVF Simulator</Link>
                         <Link href="/" className="py-3 border-b border-black/5 text-[var(--color-text-muted)]" hrefLang="ja" onClick={() => setOpen(false)}>日本語</Link>
+                        <a href={IG_URL} target="_blank" rel="noopener noreferrer" className="py-3 border-b border-black/5 text-[var(--color-text-mid)] flex items-center gap-2"><Instagram size={18} strokeWidth={1.75} aria-hidden="true" />Instagram</a>
                         <a href="https://amzn.to/4tRV6qk" target="_blank" rel="noopener noreferrer" className="py-3 text-[var(--color-blush)] font-bold">Get the Book →</a>
                     </nav>
                 </div>
