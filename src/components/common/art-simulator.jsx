@@ -54,7 +54,7 @@ const t = {
     miTags: <>胚を<em>1個ずつ染色体が正常かどうか</em>で扱い、<em>人による差</em>も入れたうえで、公表データ（Devesa 2018 ほか）と照合して調整しています。</>,
     miPgt: " PGT-Aは移植する胚の順番を変えるもので、胚の数や質は変えません。無作為化試験では、最終的な出産率は上がりませんでした（Yan 2021）。",
     bookT: "数字の読み方は、本で詳しく",
-    bookS: "年齢と卵子・胚の関係や、体外受精でできること・できないことを、生殖医療専門医が順を追って解説しています。",
+    bookS: "年齢と卵子・胚の関係や、体外受精でできること・できないことを、生殖医療専門医が順を追って解説しています。Kindle Unlimited なら無料で読めます。",
     bookBtn: "Amazonで本を見る →",
     bookUrl: "https://www.amazon.co.jp/dp/B0DV8Z3XZR?tag=ttcguide-lp-22",
     miSuffix: " 出典：Romanski 2022、Demko 2016、Franasiak 2014、Pirtea 2021、Zheng 2017、Aslan 2025、Yan 2021、Devesa 2018。"
@@ -88,7 +88,7 @@ const t = {
     miTags: <>Each embryo is modelled as <em>chromosomally normal or not</em>, with <em>differences between people</em>, and the model is checked against published data (Devesa 2018 and others).</>,
     miPgt: " PGT-A changes which embryo is transferred first, not how many healthy embryos there are. In a randomized trial it did not raise the overall live birth rate (Yan 2021).",
     bookT: "The numbers are only part of the story",
-    bookS: "How age affects eggs and embryos, and what IVF can and can't do, explained step by step by a reproductive medicine specialist.",
+    bookS: "How age affects eggs and embryos, and what IVF can and can't do, explained step by step by a reproductive medicine specialist. Read free with Kindle Unlimited.",
     bookBtn: "See the book on Amazon →",
     bookUrl: "https://amzn.to/4tRV6qk",
     miSuffix: " Sources: Romanski 2022, Demko 2016, Franasiak 2014, Pirtea 2021, Zheng 2017, Aslan 2025, Yan 2021, Devesa 2018."

@@ -124,6 +124,7 @@ export default function HeroEn() {
                             <span className="w-1 h-1 rounded-full bg-[var(--color-text-muted)] opacity-50" />
                             <span>Kindle & Paperback</span>
                         </div>
+                        <p className="text-[0.8rem] font-semibold text-[var(--color-blush)]">Read free with Kindle Unlimited</p>
                     </FadeIn>
                 </motion.div>
 
