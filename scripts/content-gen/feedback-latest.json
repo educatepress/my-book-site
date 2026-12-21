@@ -1,33 +1,37 @@
 {
-  "week": "2026-12-15",
+  "week": "2026-12-21",
   "categoryPV": {
-    "分類外": 16,
-    "②治療プロトコルの混乱": 5,
-    "③身体のサイン解読": 3,
-    "①流産の恐怖・不安": 2,
-    "④精神的負担・人間関係": 1,
-    "⑨特定診断のピア体験": 1,
-    "⑧サプリ・生活改善": 1
+    "分類外": 15,
+    "②治療プロトコルの混乱": 7,
+    "①流産の恐怖・不安": 5,
+    "⑤保険・費用・アクセス": 2,
+    "⑧サプリ・生活改善": 2,
+    "③身体のサイン解読": 1,
+    "⑨特定診断のピア体験": 1
   },
   "top10": [
     {
-      "path": "/blog/caffeine-fertility-safe-amount",
+      "path": "/blog/gestational-sac-no-heartbeat-waiting-criteria",
+      "pv": 3
+    },
+    {
+      "path": "/blog/acupuncture-infertility-evidence-placebo",
       "pv": 2
+    },
+    {
+      "path": "/blog/iui-timing-meta-analysis",
+      "pv": 2
+    },
+    {
+      "path": "/blog/advanced-fertility-treatment-cost-effectiveness",
+      "pv": 1
+    },
+    {
+      "path": "/blog/caffeine-fertility-safe-amount",
+      "pv": 1
     },
     {
       "path": "/blog/celiac-disease-infertility-link",
-      "pv": 2
-    },
-    {
-      "path": "/blog/advanced-maternal-age-uterine-receptivity",
-      "pv": 1
-    },
-    {
-      "path": "/blog/air-pollution-fertility-impact",
-      "pv": 1
-    },
-    {
-      "path": "/blog/environmental-hormones-fertility-threat",
       "pv": 1
     },
     {
@@ -35,21 +39,17 @@
       "pv": 1
     },
     {
-      "path": "/blog/fertility-app-ovulation-prediction-accuracy",
-      "pv": 1
-    },
-    {
-      "path": "/blog/fertility-clinic-switch-signs",
-      "pv": 1
-    },
-    {
       "path": "/blog/fertility-sex-position-myth-science",
       "pv": 1
     },
     {
-      "path": "/blog/natural-vs-programmed-fet-outcomes",
+      "path": "/blog/icsi-non-male-factor-ivf-success",
+      "pv": 1
+    },
+    {
+      "path": "/blog/ivf-low-egg-retrieval-protocol-change",
       "pv": 1
     }
   ],
-  "summary": "【週次パフォーマンスサマリー】\nカテゴリ別PV:\n分類外: 16 PV (14記事, 平均1 PV/記事)\n②治療プロトコルの混乱: 5 PV (5記事, 平均1 PV/記事)\n③身体のサイン解読: 3 PV (3記事, 平均1 PV/記事)\n①流産の恐怖・不安: 2 PV (2記事, 平均1 PV/記事)\n④精神的負担・人間関係: 1 PV (1記事, 平均1 PV/記事)\n⑨特定診断のピア体験: 1 PV (1記事, 平均1 PV/記事)\n⑧サプリ・生活改善: 1 PV (1記事, 平均1 PV/記事)\n\nTOP5記事:\n  2 PV — 妊活中のカフェイン、本当に減らすべき？1日何mgまでなら安全か | Blog\n  2 PV — セリアック病と不妊：有病率と診断の実際 | Blog\n  1 PV — 卵子の質だけではない？高年妊娠が子宮の受容性に与える影響 | Blog\n  1 PV — 大気汚染と妊活：精液所見との関連で分かっていること | Blog\n  1 PV — 環境ホルモン・マイクロプラスチックと妊活：分かっていること | Blog\n\n示唆: PVが多いカテゴリのテーマを優先的に生成すべき。PVゼロのカテゴリは需要がない可能性あり。"
+  "summary": "【週次パフォーマンスサマリー】\nカテゴリ別PV:\n分類外: 15 PV (14記事, 平均1 PV/記事)\n②治療プロトコルの混乱: 7 PV (6記事, 平均1 PV/記事)\n①流産の恐怖・不安: 5 PV (3記事, 平均2 PV/記事)\n⑤保険・費用・アクセス: 2 PV (2記事, 平均1 PV/記事)\n⑧サプリ・生活改善: 2 PV (2記事, 平均1 PV/記事)\n③身体のサイン解読: 1 PV (1記事, 平均1 PV/記事)\n⑨特定診断のピア体験: 1 PV (1記事, 平均1 PV/記事)\n\nTOP5記事:\n  3 PV — 胎嚢は見えるのに心拍が見えない — いつまで待てばいい？不安を乗り越えるための基準 | Blog\n  2 PV — 「鍼治療で妊娠しやすい」は本当か：エビデンスとプラセボの境目 | Blog\n  2 PV — 人工授精（IUI）のタイミング — 排卵前と排卵後、どちらが有効？最新メタ解析 | Blog\n  1 PV — 先進医療（SEET法・IMSI等）は自費でも受けるべき？費用対効果のリアル | Blog\n  1 PV — 妊活中のカフェイン、本当に減らすべき？1日何mgまでなら安全か | Blog\n\n示唆: PVが多いカテゴリのテーマを優先的に生成すべき。PVゼロのカテゴリは需要がない可能性あり。"
 }
