@@ -10,6 +10,7 @@ import FaqSection from '@/components/lp/faq-section';
 import FinalCta from '@/components/lp/final-cta';
 import StickyCta from '@/components/common/sticky-cta';
 import PassItOn from '@/components/lp/pass-it-on';
+import TopNav from '@/components/lp/top-nav';
 
 const bookJsonLd = {
     "@context": "https://schema.org",
@@ -86,7 +87,7 @@ const faqJsonLd = {
 
 export default function Home() {
     return (
-        <main>
+        <main className="relative">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(bookJsonLd) }}
@@ -96,6 +97,7 @@ export default function Home() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
             />
             <div className="fixed top-0 left-0 right-0 h-[3px] bg-[var(--color-sage)] opacity-70 z-50 origin-left" />
+            <TopNav />
             <Hero />
             <EvidenceBlock />
             <Empathy />

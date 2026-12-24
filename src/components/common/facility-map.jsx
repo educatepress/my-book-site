@@ -3,7 +3,6 @@
 // お産の施設・不妊治療の施設の地図（Google Maps JavaScript API）。
 // データは public/data/maps/ の JSON。作り直しは ~/Desktop/claude1.nosync/お産の施設マップ_web/scripts/。
 // 鍵は NEXT_PUBLIC_GMAPS_KEY（ttcguide.co と localhost だけで使えるよう Google 側で制限してある）。
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Baby, Building2, CalendarClock, Clock, LocateFixed, MapPinned, Microscope, RotateCcw, SlidersHorizontal, Sprout, Stethoscope } from "lucide-react";
 
@@ -234,7 +233,6 @@ export default function FacilityMap() {
         <div className="fm-top">
           <span className="fm-logo" aria-hidden="true"><MapPinned size={17} strokeWidth={1.5} /></span>
           <h1>{tab ? conf.title + "マップ" : "施設マップ"}</h1>
-          <Link href="/" className="fm-home">ホームへ</Link>
         </div>
       </header>
       <div className="fm-tabs" role="tablist">
@@ -299,8 +297,6 @@ const CSS = `
 .fm-top{display:flex;align-items:center;gap:10px}
 .fm-logo{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.55);color:#fff}
 .fm h1{font-family:var(--font-zen-kaku),sans-serif;font-size:17px;font-weight:700;margin:0;color:#fff;letter-spacing:.04em}
-.fm-home{margin-left:auto;font-size:12px;color:rgba(255,255,255,.75);text-decoration:none;border-bottom:1px solid rgba(206,172,102,.7);padding-bottom:1px}
-.fm-home:hover{color:#fff}
 .fm-tabs{display:flex;align-items:center;gap:6px;padding:12px 20px 0;flex-wrap:wrap}
 .fm-tabs button{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-zen-kaku),sans-serif;font-size:14px;font-weight:700;letter-spacing:.04em;border:1px solid var(--line);background:#fff;color:var(--sub);padding:7px 16px;border-radius:999px;cursor:pointer;transition:all .15s}
 .fm-tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
